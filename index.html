@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Inventario Querétaro (SIQ) — Control de Almacenes Inteligente</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* EFECTO DE LUZ DE FONDO PULSANTE */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.15; transform: scale(1); filter: blur(40px); }
+            50% { opacity: 0.3; transform: scale(1.1); filter: blur(50px); }
+        }
+        .animate-pulseGlow {
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        /* EFECTO DE BRILLO NEÓN CONSTANTE EN BOTONES */
+        .neon-glow-button {
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neon-glow-button:hover {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.6), 0 0 35px rgba(168, 85, 247, 0.3);
+        }
+
+        /* HOVER DE TARJETAS SUAVE PERO IMPACTANTE */
+        .extreme-card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .extreme-card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(168, 85, 247, 0.6);
+            box-shadow: 0 15px 30px -5px rgba(168, 85, 247, 0.25);
+        }
+
+        /* ANIMACIÓN DE PULSO PARA BOTONES WHATSAPP */
+        @keyframes contactPulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .animate-contactPulse {
+            animation: contactPulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#09070f] text-gray-200 font-sans antialiased tracking-tight overflow-x-hidden">
+
+    <header class="border-b border-purple-950/40 sticky top-0 bg-[#09070f]/80 backdrop-blur-md z-40">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3 group" data-aos="fade-down">
+                <div class="w-2.5 h-2.5 bg-purple-500 rounded-full animate-ping"></div>
+                <span class="text-xl font-black tracking-widest uppercase text-white transition-colors duration-300 group-hover:text-purple-400">
+                    SIQ<span class="text-purple-500 font-light text-sm ml-2 tracking-normal lowercase hidden sm:inline">Sistemas de Inventario Querétaro</span>
+                </span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-xs font-semibold uppercase tracking-widest text-gray-400">
+                <a href="#solucion" class="hover:text-purple-400 transition-colors duration-300 focus:outline-none focus:text-purple-400">La Solución</a>
+                <a href="#valores" class="hover:text-purple-400 transition-colors duration-300 focus:outline-none focus:text-purple-400">¿Por qué SIQ?</a>
+                <a href="#planes" class="hover:text-purple-400 transition-colors duration-300 focus:outline-none focus:text-purple-400">Planes de Operación</a>
+                <a href="#contacto" class="hover:text-purple-400 transition-colors duration-300 focus:outline-none focus:text-purple-400">Contacto</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4" data-aos="fade-down" data-aos-delay="100">
+                <a href="#contacto" class="hidden sm:inline-block border border-purple-500 text-purple-400 text-xs font-bold uppercase tracking-widest px-4 py-2 hover:bg-purple-500 hover:text-white rounded-md transform hover:scale-105 neon-glow-button">
+                    Cotizar Ahora
+                </a>
+                <button id="menu-btn" class="md:hidden text-gray-400 hover:text-white focus:outline-none text-xl p-1" aria-label="Abrir menú de navegación">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-menu" class="hidden md:hidden bg-[#0c0914] border-b border-purple-950/60 px-6 py-4 space-y-3 font-semibold uppercase tracking-widest text-xs text-gray-400 transition-all duration-300">
+            <a href="#solucion" class="block py-2 hover:text-purple-400 transition-colors">La Solución</a>
+            <a href="#valores" class="block py-2 hover:text-purple-400 transition-colors">¿Por qué SIQ?</a>
+            <a href="#planes" class="block py-2 hover:text-purple-400 transition-colors">Planes de Operación</a>
+            <a href="#contacto" class="block py-2 hover:text-purple-400 transition-colors">Contacto</a>
+            <a href="#contacto" class="block text-center border border-purple-500 text-purple-400 px-4 py-2.5 rounded-md font-bold">Cotizar Ahora</a>
+        </nav>
+    </header>
+
+    <section class="max-w-6xl mx-auto px-6 py-24 md:py-36 relative">
+        <div class="absolute top-0 right-10 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none animate-pulseGlow"></div>
+        <div class="absolute bottom-10 left-10 w-64 h-64 bg-purple-800/10 rounded-full blur-3xl pointer-events-none animate-pulseGlow" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-4xl relative z-10">
+            <span class="inline-block text-xs font-bold tracking-widest uppercase text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20 mb-6" data-aos="fade-right">
+                Logística de Siguiente Generación
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white mb-8 leading-tight tracking-tight" data-aos="fade-right" data-aos-delay="100">
+                Industrialice el control de su almacén con la precisión de <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-500">SIQ.</span>
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed max-w-3xl mb-12" data-aos="fade-right" data-aos-delay="200">
+                Diseñado para integrarse a los nodos logísticos de mayor demanda, <strong class="text-purple-400 font-semibold">Sistemas de Inventario Querétaro (SIQ)</strong> es el ecosistema digital definitivo para el control de inventarios de alta exigencia. Detenga las fugas de capital, erradique el error humano y sincronice su andén con sus oficinas en milisegundos.
+            </p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4" data-aos="fade-up" data-aos-delay="300">
+                <button id="open-demo-btn" class="bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold uppercase tracking-widest px-8 py-4 text-center rounded-lg neon-glow-button transition-colors cursor-pointer">
+                    Agendar Demo o Solicitar Producto
+                </button>
+                <a href="#planes" class="text-sm font-semibold uppercase tracking-widest text-gray-300 hover:text-purple-400 transition-colors py-3 px-4 sm:px-0 text-center sm:text-left group">
+                    Explorar Planes <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="demo-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-[#0c0914] border border-purple-500/40 w-full max-w-md rounded-2xl p-6 sm:p-8 relative transform scale-95 transition-transform duration-300 shadow-2xl shadow-purple-500/10">
+            
+            <button id="close-demo-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg focus:outline-none transition-colors" aria-label="Cerrar formulario">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div id="step-1-indicator" class="w-8 h-2 rounded-full bg-purple-600 transition-colors duration-300"></div>
+                <div id="step-2-indicator" class="w-8 h-2 rounded-full bg-purple-950 transition-colors duration-300"></div>
+            </div>
+
+            <div class="text-center mb-6">
+                <span id="modal-tag" class="text-[10px] font-bold tracking-widest uppercase text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-full border border-purple-500/20">Paso 1: Alta Corporativa</span>
+                <h2 id="modal-title" class="text-2xl font-bold text-white mt-2">Crea tu Cuenta</h2>
+                <p id="modal-desc" class="text-xs text-gray-400 mt-1">Regístrate para desbloquear la demo y los canales de comunicación directa.</p>
+            </div>
+
+            <form id="demo-form" class="space-y-4">
+                <div>
+                    <label for="company_name" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Nombre de la Empresa</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 text-xs"><i class="fa-solid fa-building"></i></span>
+                        <input type="text" id="company_name" required placeholder="Ej. Logística Global S.A." class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="employee_count" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Cantidad de Empleados</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 text-xs"><i class="fa-solid fa-users"></i></span>
+                        <select id="employee_count" required class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500 transition-colors appearance-none cursor-pointer">
+                            <option value="" disabled selected hidden>Seleccione el rango</option>
+                            <option value="1-10">1 a 10 empleados</option>
+                            <option value="11-50">11 a 50 empleados</option>
+                            <option value="51-200">51 a 200 empleados</option>
+                            <option value="201+">Más de 200 empleados</option>
+                        </select>
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 text-xs pointer-events-none"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Número Telefónico</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 text-xs"><i class="fa-solid fa-phone"></i></span>
+                        <input type="tel" id="phone" required placeholder="Ej. 4421234567" class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                </div>
+
+                <div class="border-t border-purple-950/40 my-2 pt-3">
+                    <span class="block text-[10px] font-bold tracking-widest uppercase text-gray-500 mb-3">Datos de Acceso al Sistema</span>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Correo Electrónico Corporativo</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 text-xs"><i class="fa-solid fa-envelope"></i></span>
+                        <input type="email" id="email" required placeholder="nombre@empresa.com" class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Contraseña</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 text-xs"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full mt-2 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold uppercase tracking-widest text-xs rounded-lg transition-colors neon-glow-button cursor-pointer">
+                    Registrar Cuenta y Continuar
+                </button>
+            </form>
+
+            <form id="request-form" class="space-y-4 hidden">
+                <div>
+                    <label for="request_type" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">¿Qué deseas solicitar?</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 text-xs"><i class="fa-solid fa-layer-group"></i></span>
+                        <select id="request_type" required class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500 transition-colors appearance-none cursor-pointer">
+                            <option value="" disabled selected hidden>Selecciona una opción</option>
+                            <option value="demo">Solicitar Demo en Vivo (Prueba de 14 días)</option>
+                            <option value="full_product">Solicitar Producto Completo / Licencia Industrial</option>
+                        </select>
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 text-xs pointer-events-none"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="warehouse_type" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Tipo de Almacén Principal</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500 text-xs"><i class="fa-solid fa-warehouse"></i></span>
+                        <select id="warehouse_type" required class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500 transition-colors appearance-none cursor-pointer">
+                            <option value="" disabled selected hidden>Selecciona el tipo de almacén</option>
+                            <option value="materia_prima">Materia Prima / Manufactura</option>
+                            <option value="distribucion">Centro de Distribución (CEDIS)</option>
+                            <option value="frio">Almacén de Cadena de Frío</option>
+                            <option value="retail">E-commerce / Retail a gran escala</option>
+                        </select>
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 text-xs pointer-events-none"><i class="fa-solid fa-chevron-down"></i></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="additional_notes" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Requerimientos Especiales (Opcional)</label>
+                    <textarea id="additional_notes" rows="4" placeholder="Ej. Integración con SAP, soporte para tags RFID específicos, etc." class="w-full bg-[#130f1f] border border-purple-950/60 rounded-lg p-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center space-x-2 py-1">
+                    <input type="checkbox" id="terms" required class="accent-purple-600">
+                    <label for="terms" class="text-[11px] text-gray-400">Acepto los términos de servicio de despliegue industrial.</label>
+                </div>
+
+                <button type="submit" class="w-full mt-2 py-3 bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold uppercase tracking-widest text-xs rounded-lg transition-colors neon-glow-button cursor-pointer">
+                    Finalizar y Enviar Solicitud
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <section id="solucion" class="border-t border-purple-950/30 bg-[#0c0914] py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-white leading-tight">Diseñado para la industria que nunca duerme</h2>
+                <p class="text-gray-400 mt-4 text-sm md:text-base leading-relaxed">Deje atrás las hojas de cálculo obsoletas y los procesos manuales propensos a fallas. Nuestra app transforma datos masivos en decisiones logísticas instantáneas.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="bg-[#130f1f] border border-purple-950/50 p-8 rounded-xl extreme-card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-purple-500 text-3xl mb-6 inline-block transition-transform duration-300 hover:rotate-12"><i class="fa-solid fa-qrcode"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-3">Omni-Escaneo Veloz</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Soporte inmediato para códigos de barras complejos, códigos QR industriales y tags RFID. Capture tarimas completas sin retrasos.</p>
+                </article>
+                <article class="bg-[#130f1f] border border-purple-950/50 p-8 rounded-xl extreme-card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-purple-500 text-3xl mb-6 inline-block transition-transform duration-300 hover:scale-110"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-3">Alertas de Quiebre</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Notificaciones push inmediatas a supervisores cuando un insumo crítico baje de su stock mínimo de seguridad.</p>
+                </article>
+                <article class="bg-[#130f1f] border border-purple-950/50 p-8 rounded-xl extreme-card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-purple-500 text-3xl mb-6 inline-block transition-transform duration-300 hover:scale-110"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-3">Seguridad Auditoría</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Registro inmutable de acciones. Sepa exactamente quién, cuándo y desde qué andén movió cada pieza del inventario.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="valores" class="border-t border-purple-950/30 bg-[#09070f] py-24 px-6 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-fuchsia-600/5 rounded-full blur-3xl pointer-events-none animate-pulseGlow"></div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                <span class="text-xs font-bold tracking-widest uppercase text-purple-400">¿Por qué SIQ?</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2 leading-tight">La ventaja competitiva que su empresa necesita</h2>
+                <p class="text-gray-400 mt-4 text-sm md:text-base">En Sistemas de Inventario Querétaro desarrollamos una aplicación práctica y directa para resolver los problemas del control de almacén del día a día.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="space-y-8" data-aos="fade-right">
+                    <h3 class="text-xl md:text-2xl font-bold text-white flex items-center space-x-3 border-b border-purple-950/50 pb-4">
+                        <span class="p-2 bg-purple-500/10 text-purple-400 rounded-lg text-sm"><i class="fa-solid fa-star"></i></span>
+                        <span>Ventajas de Usar Nuestra App</span>
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-purple-400 text-lg mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Uso Sencillo y Rápido de Aprender</h4>
+                                <p class="text-gray-400 text-sm mt-1 leading-relaxed">Diseñada para que cualquier operador la pueda entender en pocos minutos. No se requieren capacitaciones largas ni conocimientos técnicos avanzados.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-purple-400 text-lg mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Adiós al Papeleo Manual</h4>
+                                <p class="text-gray-400 text-sm mt-1 leading-relaxed">Olvídese de las listas en papel que se pierden o se vuelven ilegibles en el almacén. Todo el registro se genera de forma ordenada y digital.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-purple-400 text-lg mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Información Concentrada en un Solo Lugar</h4>
+                                <p class="text-gray-400 text-sm mt-1 leading-relaxed">Mantenga sus catálogos, entradas y salidas centralizados en una misma aplicación, facilitando la consulta de datos cuando lo necesite.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8" data-aos="fade-left" data-aos-delay="100">
+                    <h3 class="text-xl md:text-2xl font-bold text-white flex items-center space-x-3 border-b border-purple-950/50 pb-4">
+                        <span class="p-2 bg-fuchsia-500/10 text-fuchsia-400 rounded-lg text-sm"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                        <span>Problemas Críticos que Solucionamos</span>
+                    </h3>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-fuchsia-400 text-lg mt-1"><i class="fa-solid fa-ban"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Pérdida de Capital por "Stock Fantasma"</h4>
+                                <p class="text-gray-400 text-sm mt-1 leading-relaxed"><strong class="text-fuchsia-400 font-semibold">El problema:</strong> Mercancía que figura en sistema pero no está físicamente, o viceversa. <br><strong class="text-emerald-400 font-semibold">Solución SIQ:</strong> Cuadres precisos mediante validación automatizada de escaneo.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-fuchsia-400 text-lg mt-1"><i class="fa-solid fa-ban"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Retrasos y Errores en el Surtido (Picking)</h4>
+                                <p class="text-gray-400 text-sm mt-1 leading-relaxed"><strong class="text-fuchsia-400 font-semibold">El problema:</strong> Operadores perdiendo tiempo buscando insumos o empacando piezas incorrectas. <br><strong class="text-emerald-400 font-semibold">Solución SIQ:</strong> Alertas visuales inmediatas ante códigos que no coinciden con la orden.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-fuchsia-400 text-lg mt-1"><i class="fa-solid fa-ban"></i></div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Falta de Reportes Claros</h4>
+                                <p class="text-gray-400 text-sm mt-1 leading-relaxed"><strong class="text-fuchsia-400 font-semibold">El problema:</strong> Dificultad para saber qué productos se mueven más o cuándo reordenar. <br><strong class="text-emerald-400 font-semibold">Solución SIQ:</strong> Registro exacto listo para generar listados limpios y listos para revisar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="planes" class="border-t border-purple-950/30 py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-xs font-bold tracking-widest uppercase text-purple-400">Modelos Comerciales</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2 leading-tight">Planes Adaptados a su Capacidad</h2>
+                <p class="text-gray-400 mt-3 text-sm">Seleccione el despliegue inmediato o un desarrollo de ingeniería a la medida.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="border border-purple-950 bg-[#130f1f]/50 p-8 sm:p-10 rounded-xl flex flex-col justify-between transition-all duration-300 hover:border-purple-800 transform hover:scale-[101%]" data-aos="fade-right">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-gray-500">Despliegue Inmediato</span>
+                        <h3 class="text-3xl font-bold text-white mt-2 mb-6 tracking-tight">Plan Estándar</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                            Obtenga nuestra aplicación base totalmente pulida y lista para usarse. Ideal para almacenes que buscan digitalizarse hoy mismo sin requerir flujos especiales ni integraciones complejas.
+                        </p>
+                        <ul class="space-y-4 text-sm text-gray-300 border-t border-purple-950/40 pt-6 mb-10">
+                            <li class="flex items-start space-x-3"><i class="fa-solid fa-check text-purple-500 mt-1"></i> <span>Aplicación base sin modificaciones.</span></li>
+                            <li class="flex items-start space-x-3"><i class="fa-solid fa-check text-purple-500 mt-1"></i> <span>Módulos de Entrada, Salida y Consulta.</span></li>
+                            <li class="flex items-start space-x-3"><i class="fa-solid fa-check text-purple-500 mt-1"></i> <span>Carga masiva por archivo CSV/Excel.</span></li>
+                            <li class="flex items-start space-x-3 pt-2 text-blue-400"><i class="fa-solid fa-hourglass-start mt-1"></i> <span class="font-semibold text-sm tracking-tight">Tiempo de entrega: Inmediato</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="triggerModalFromPlan('Estándar')" class="w-full text-center py-3.5 border border-purple-500/30 hover:border-purple-500 text-white font-semibold rounded-lg text-sm transition-all duration-300 hover:bg-purple-950/20 neon-glow-button cursor-pointer">
+                        Solicitar Estándar
+                    </button>
+                </div>
+
+                <div class="border-2 border-purple-500 bg-[#130f1f] p-8 sm:p-10 rounded-xl shadow-lg shadow-purple-600/10 flex flex-col justify-between relative transition-all duration-300 hover:shadow-purple-600/20 transform md:scale-105" data-aos="fade-left">
+                    <span class="absolute -top-3.5 right-6 bg-purple-600 text-white text-[10px] uppercase font-black tracking-widest px-3 py-1 rounded-full">Recomendado Corporativo</span>
+                    <div class="mt-2 md:mt-0">
+                        <span class="text-xs font-bold tracking-widest uppercase text-purple-400">Ingeniería a la medida</span>
+                        <h3 class="text-3xl font-bold text-white mt-2 mb-6 tracking-tight">Plan Personalizado</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                            Adaptamos la estructura raíz de la aplicación para integrarse con sus políticas logísticas actuales, software ERP propio, hardware de escaneo específico y reportes analíticos personalizados.
+                        </p>
+                        <ul class="space-y-4 text-sm text-gray-300 border-t border-purple-950/40 pt-6 mb-10">
+                            <li class="flex items-start space-x-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i> <span>Modificación total de flujos de interfaz.</span></li>
+                            <li class="flex items-start space-x-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i> <span>Conexión directa con bases de datos internas.</span></li>
+                            <li class="flex items-start space-x-3"><i class="fa-solid fa-check text-purple-400 mt-1"></i> <span>Reportes diseñados a solicitud de su gerencia.</span></li>
+                            <li class="flex items-start space-x-3 pt-2 text-purple-400"><i class="fa-solid fa-calendar mt-1"></i> <span class="font-semibold text-sm tracking-tight">Espera: Sujeto a requerimientos</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="triggerModalFromPlan('Personalizado')" class="w-full text-center py-4 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg text-sm transition-all duration-300 neon-glow-button shadow-md shadow-purple-600/20 cursor-pointer">
+                        Diseñar mi Solución
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="border-t border-purple-950/30 bg-[#0c0914] py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16 text-center md:text-left" data-aos="fade-up">
+                <span class="text-xs font-bold tracking-widest uppercase text-purple-400">Cobertura Nacional</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2 leading-tight">Canales de Comunicación</h2>
+                <p class="text-gray-400 mt-3 text-sm max-w-2xl leading-relaxed">Comuníquese con nuestro equipo especializado listo para atender las necesidades de su cadena de suministro.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6" data-aos="fade-right">
+                    <h3 class="text-xs font-bold tracking-widest uppercase text-white border-b border-purple-950/50 pb-4 flex items-center justify-between">
+                        <span>Departamento de Ventas</span>
+                        <span class="text-[10px] bg-purple-500/10 text-purple-400 px-2 py-1 rounded border border-purple-500/20 font-bold">Comercial</span>
+                    </h3>
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-[#130f1f] p-6 border border-purple-950/30 rounded-xl extreme-card-hover">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Daniel Azpeitia Barron</h4>
+                            <p class="text-xs text-purple-400 font-medium uppercase tracking-wider mt-0.5">Vendedor</p>
+                        </div>
+                        <div class="mt-4 sm:mt-0 flex space-x-3">
+                            <button data-target="tel:4427418169" class="gatekeeper-link p-3 bg-[#1b152b] hover:bg-purple-500 text-white rounded-lg text-base transition-colors cursor-pointer" title="Llamar">
+                                <i class="fa-solid fa-phone w-4 text-center"></i>
+                            </button>
+                            <button data-target="https://wa.me/524427418169?text=Hola,%20me%20interesa%20recibir%20más%20información%20sobre%20los%20planes%20y%20cotizaciones%20del%20sistema%20SIQ." class="gatekeeper-link px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center space-x-2 rounded-lg transition-transform transform hover:scale-105 animate-contactPulse cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-[#130f1f] p-6 border border-purple-950/30 rounded-xl extreme-card-hover">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Carlos Yael Becerra Sanchez</h4>
+                            <p class="text-xs text-purple-400 font-medium uppercase tracking-wider mt-0.5">Vendedor</p>
+                        </div>
+                        <div class="mt-4 sm:mt-0 flex space-x-3">
+                            <button data-target="tel:4428723787" class="gatekeeper-link p-3 bg-[#1b152b] hover:bg-purple-500 text-white rounded-lg text-base transition-colors cursor-pointer" title="Llamar">
+                                <i class="fa-solid fa-phone w-4 text-center"></i>
+                            </button>
+                            <button data-target="https://wa.me/524428723787?text=Hola,%20me%20interesa%20recibir%20más%20información%20sobre%20los%20planes%20y%20cotizaciones%20del%20sistema%20SIQ." class="gatekeeper-link px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center space-x-2 rounded-lg transition-transform transform hover:scale-105 animate-contactPulse cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6" data-aos="fade-left">
+                    <h3 class="text-xs font-bold tracking-widest uppercase text-white border-b border-purple-950/50 pb-4 flex items-center justify-between">
+                        <span>Atencion y Soporte Técnico</span>
+                        <span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded border border-gray-700 font-bold">Servicios</span>
+                    </h3>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-[#130f1f] p-6 border border-purple-950/30 rounded-xl extreme-card-hover">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Emiliano Martínez Orozco</h4>
+                            <p class="text-xs text-gray-400 font-medium uppercase tracking-wider mt-0.5">Atención a Clientes</p>
+                        </div>
+                        <div class="mt-4 sm:mt-0 flex space-x-3">
+                            <button data-target="tel:4426602433" class="gatekeeper-link p-3 bg-[#1b152b] hover:bg-purple-500 text-white rounded-lg text-base transition-colors cursor-pointer" title="Llamar">
+                                <i class="fa-solid fa-phone w-4 text-center"></i>
+                            </button>
+                            <button data-target="https://wa.me/524426602433?text=Hola,%20requiero%20atención%20al%20cliente%20para%20resolver%20una%20duda%20con%20mi%20cuenta%20o%20servicio%20de%20SIQ." class="gatekeeper-link px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center space-x-2 rounded-lg transition-transform transform hover:scale-105 animate-contactPulse cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-[#130f1f] p-6 border border-purple-950/30 rounded-xl extreme-card-hover">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Josué Agustín Parra Gutiérrez</h4>
+                            <p class="text-xs text-gray-400 font-medium uppercase tracking-wider mt-0.5">Soporte Técnico</p>
+                        </div>
+                        <div class="mt-4 sm:mt-0 flex space-x-3">
+                            <button data-target="tel:4424663934" class="gatekeeper-link p-3 bg-[#1b152b] hover:bg-purple-500 text-white rounded-lg text-base transition-colors cursor-pointer" title="Llamar">
+                                <i class="fa-solid fa-phone w-4 text-center"></i>
+                            </button>
+                            <button data-target="https://wa.me/524424663934?text=Hola,%20necesito%20asistencia%20del%20departamento%20de%20soporte%20técnico%20para%20el%20sistema%20SIQ." class="gatekeeper-link px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center space-x-2 rounded-lg transition-transform transform hover:scale-105 animate-contactPulse cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#09070f] border-t border-purple-950/30 py-12 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 tracking-wider uppercase space-y-4 md:space-y-0 text-center md:text-left">
+            <p>&copy; 2026 Sistemas de Inventario Querétaro (SIQ). Potencia tecnológica global.</p>
+            <p class="text-purple-600/60 font-medium">Tecnología de Grado Industrial</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicialización de AOS
+        AOS.init({
+            duration: 800,
+            easing: 'cubic-bezier(0.25, 1, 0.5, 1)', 
+            once: true,
+            mirror: false
+        });
+
+        // Lógica del menú móvil interactivo
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars';
+            } else {
+                icon.className = 'fa-solid fa-xmark';
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // --- LÓGICA DE PASOS EN EL FORMULARIO (CREAR CUENTA -> SOLICITUD DE PRODUCTO/DEMO) ---
+        let isUserRegistered = false; 
+        let pendingUrl = null;        
+
+        const demoModal = document.getElementById('demo-modal');
+        const demoForm = document.getElementById('demo-form');         // Paso 1
+        const requestForm = document.getElementById('request-form');   // Paso 2
+        
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        
+        const step1Indicator = document.getElementById('step-1-indicator');
+        const step2Indicator = document.getElementById('step-2-indicator');
+
+        // Función para abrir el modal
+        const openModalWithContext = (title, description, targetUrl = null) => {
+            modalTitle.innerText = title;
+            modalDesc.innerText = description;
+            pendingUrl = targetUrl; 
+            
+            // Forzar volver al paso 1 por defecto al abrir
+            resetModalSteps();
+
+            demoModal.classList.remove('hidden');
+            setTimeout(() => {
+                demoModal.classList.remove('opacity-0');
+                demoModal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+        };
+
+        const closeModal = () => {
+            demoModal.classList.add('opacity-0');
+            demoModal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                demoModal.classList.add('hidden');
+            }, 300);
+        };
+
+        const resetModalSteps = () => {
+            demoForm.classList.remove('hidden');
+            requestForm.classList.add('hidden');
+            modalTag.innerText = "Paso 1: Alta Corporativa";
+            modalTag.className = "text-[10px] font-bold tracking-widest uppercase text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-full border border-purple-500/20";
+            step1Indicator.className = "w-8 h-2 rounded-full bg-purple-600 transition-colors duration-300";
+            step2Indicator.className = "w-8 h-2 rounded-full bg-purple-950 transition-colors duration-300";
+        };
+
+        // Escuchadores de eventos para abrir/cerrar modal
+        document.getElementById('open-demo-btn').addEventListener('click', () => {
+            openModalWithContext("Crea tu Cuenta", "Primero regístrate para poder configurar tu demo en vivo o adquirir el software.");
+        });
+
+        document.getElementById('close-demo-btn').addEventListener('click', closeModal);
+
+        // Controladores para los botones de los Planes comerciales
+        const triggerModalFromPlan = (planName) => {
+            openModalWithContext("Crea tu Cuenta", `Regístrate para continuar con la contratación del Plan ${planName}.`);
+        };
+
+        // EVENTO PASO 1: Procesar Registro de Cuenta y pasar al Paso 2
+        demoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            isUserRegistered = true; 
+
+            // Transición animada interna hacia el Paso 2
+            demoForm.classList.add('hidden');
+            requestForm.classList.remove('hidden');
+            
+            // Cambiar textos del modal para el Paso 2
+            modalTag.innerText = "Paso 2: Configuración de Acceso";
+            modalTag.className = "text-[10px] font-bold tracking-widest uppercase text-fuchsia-400 bg-fuchsia-500/10 px-2.5 py-1 rounded-full border border-fuchsia-500/20";
+            modalTitle.innerText = "Solicita tu Acceso";
+            modalDesc.innerText = "Selecciona si deseas activar la demo de evaluación o el ecosistema completo.";
+            
+            // Actualizar indicadores visuales
+            step1Indicator.classList.replace('bg-purple-600', 'bg-purple-900');
+            step2Indicator.classList.replace('bg-purple-950', 'bg-fuchsia-600');
+        });
+
+        // EVENTO PASO 2: Procesar la Solicitud final del Producto o Demo
+        requestForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const requestType = document.getElementById('request_type').value;
+            const companyName = document.getElementById('company_name').value;
+
+            if (requestType === 'demo') {
+                alert(`¡Cuenta Creada Exitosamente!\nTu entorno de Demo para la empresa "${companyName}" ha sido inicializado por 14 días. Revisa tu correo electrónico.`);
+            } else {
+                alert(`¡Cuenta Creada Exitosamente!\nTu solicitud para el Producto Completo de "${companyName}" ha sido recibida. Un ingeniero de SIQ se pondrá en contacto contigo en breve.`);
+            }
+            
+            closeModal();
+            requestForm.reset();
+            demoForm.reset();
+        });
+
+        // Manejador para los enlaces externos protegidos (Gatekeeper)
+        document.querySelectorAll('.gatekeeper-link').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const target = button.getAttribute('data-target');
+                if (isUserRegistered) {
+                    window.open(target, '_blank');
+                } else {
+                    openModalWithContext("Registro Requerido", "Para comunicarte directamente con nuestro equipo técnico o de ventas, primero debes dar de alta tu empresa.", target);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
